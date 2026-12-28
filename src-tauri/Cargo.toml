@@ -1,0 +1,39 @@
+[package]
+name = "dota-draft-assistant"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "dota_draft_assistant_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+reqwest = "0.13"
+rusqlite = { version = "0.37", features = ["bundled"] }
+percent-encoding = "2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+xcap = "0.11"
+tokio = { version = "1", features = ["sync", "time"] }
+futures-util = "0.3"
+tauri-plugin-global-shortcut = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+
+# Smaller build folder: debug info roughly triples its size.
+[profile.dev]
+debug = 0
+incremental = true
+# Light optimization of our own code: screen recognition is too slow without it.
+opt-level = 1
+
+# Dependencies are built once and cached, so they can be optimized fully.
+[profile.dev.package."*"]
+opt-level = 2

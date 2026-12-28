@@ -1,0 +1,208 @@
+{
+ "counters": [
+  {
+   "enemy": "illusions",
+   "pick": "aoe",
+   "weight": 2.0
+  },
+  {
+   "enemy": "summons",
+   "pick": "aoe",
+   "weight": 1.5
+  },
+  {
+   "enemy": "invis",
+   "pick": "reveal",
+   "weight": 2.0
+  },
+  {
+   "enemy": "mobility",
+   "pick": "root_leash",
+   "weight": 1.8
+  },
+  {
+   "enemy": "mobility",
+   "pick": "silence",
+   "weight": 1.0
+  },
+  {
+   "enemy": "mobility",
+   "pick": "stun",
+   "weight": 0.6
+  },
+  {
+   "enemy": "heal",
+   "pick": "anti_heal",
+   "weight": 2.0
+  },
+  {
+   "enemy": "passive_reliant",
+   "pick": "break",
+   "weight": 2.0
+  },
+  {
+   "enemy": "attack_carry",
+   "pick": "anti_attack",
+   "weight": 1.6
+  },
+  {
+   "enemy": "attack_carry",
+   "pick": "evasion",
+   "weight": 0.8
+  },
+  {
+   "enemy": "frontline",
+   "pick": "percent_damage",
+   "weight": 1.5
+  },
+  {
+   "enemy": "spell_reliant",
+   "pick": "silence",
+   "weight": 1.5
+  },
+  {
+   "enemy": "spell_reliant",
+   "pick": "mana_burn",
+   "weight": 0.8
+  },
+  {
+   "enemy": "burst",
+   "pick": "save",
+   "weight": 1.2
+  },
+  {
+   "enemy": "initiation",
+   "pick": "save",
+   "weight": 1.0
+  },
+  {
+   "enemy": "late",
+   "pick": "tempo",
+   "weight": 0.8
+  },
+  {
+   "enemy": "late",
+   "pick": "push",
+   "weight": 0.8
+  },
+  {
+   "enemy": "push",
+   "pick": "aoe",
+   "weight": 0.8
+  },
+  {
+   "enemy": "evasion",
+   "pick": "aoe",
+   "weight": 0.4
+  },
+  {
+   "enemy": "invis",
+   "pick": "aoe",
+   "weight": 0.5
+  },
+  {
+   "enemy": "tempo",
+   "pick": "heal",
+   "weight": 0.5
+  },
+  {
+   "enemy": "tempo",
+   "pick": "frontline",
+   "weight": 0.4
+  },
+  {
+   "enemy": "summons",
+   "pick": "dispel",
+   "weight": 0.5
+  },
+  {
+   "enemy": "save",
+   "pick": "dispel",
+   "weight": 0.8
+  },
+  {
+   "enemy": "save",
+   "pick": "burst",
+   "weight": 0.4
+  }
+ ],
+ "synergies": [
+  {
+   "ally": "initiation",
+   "pick": "aoe",
+   "weight": 1.2
+  },
+  {
+   "ally": "stun",
+   "pick": "burst",
+   "weight": 0.8
+  },
+  {
+   "ally": "burst",
+   "pick": "stun",
+   "weight": 0.6
+  },
+  {
+   "ally": "aoe",
+   "pick": "initiation",
+   "weight": 1.0
+  },
+  {
+   "ally": "late",
+   "pick": "save",
+   "weight": 1.2
+  },
+  {
+   "ally": "late",
+   "pick": "frontline",
+   "weight": 0.6
+  },
+  {
+   "ally": "attack_carry",
+   "pick": "save",
+   "weight": 0.8
+  },
+  {
+   "ally": "frontline",
+   "pick": "heal",
+   "weight": 0.6
+  },
+  {
+   "ally": "mobility",
+   "pick": "initiation",
+   "weight": 0.3
+  },
+  {
+   "ally": "tempo",
+   "pick": "push",
+   "weight": 0.8
+  },
+  {
+   "ally": "push",
+   "pick": "tempo",
+   "weight": 0.8
+  },
+  {
+   "ally": "spell_reliant",
+   "pick": "initiation",
+   "weight": 0.4
+  },
+  {
+   "ally": "late",
+   "pick": "lane",
+   "weight": 0.6
+  }
+ ],
+ "pairs": [
+    { "hero": "earthshaker", "vs": "broodmother", "weight": 3 },
+    { "hero": "earthshaker", "vs": "phantom_lancer", "weight": 3 },
+    { "hero": "earthshaker", "vs": "chaos_knight", "weight": 3 },
+    { "hero": "earthshaker", "vs": "naga_siren", "weight": 3 },
+    { "hero": "earthshaker", "vs": "meepo", "weight": 3 },
+    { "hero": "axe", "vs": "phantom_lancer", "weight": 3 },
+    { "hero": "ancient_apparition", "vs": "alchemist", "weight": 3 },
+    { "hero": "ancient_apparition", "vs": "huskar", "weight": 3 },
+    { "hero": "antimage", "vs": "medusa", "weight": 3 },
+    { "hero": "antimage", "vs": "storm_spirit", "weight": 3 }
+  ]
+}

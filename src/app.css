@@ -1,0 +1,162 @@
+/* Design tokens: every spacing, height and color in the app comes from here.
+   The look is the "Liquid Glass" of the MultiVisual projects. */
+/* Bahnschrift leaves unequal room above and below its letters, so text sat above the middle of
+   every button. These metrics put the middle of a capital on the middle of the line. */
+@font-face {
+  font-family: "UI";
+  src: local("Bahnschrift");
+  ascent-override: 102%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --bg: #111216;
+  --card: rgb(255 255 255 / 7%);
+  --raised: #322830;
+  --line: rgb(255 255 255 / 13%);
+  --text: #fffaf4;
+  --muted: #c3c4cc;
+  --red: #ff6862;
+  --gold: #ffb03a;
+  --good: #7fe09a;
+  --bad: #ff786e;
+  --ink: #1c1416;
+
+  --grad-accent: linear-gradient(90deg, #ffb03a, #ff387c);
+  --glass-card: linear-gradient(rgb(255 255 255 / 10%), rgb(255 255 255 / 3%)),
+    linear-gradient(rgb(13 14 18 / 30%), rgb(13 14 18 / 22%));
+  --glass-panel: linear-gradient(135deg, rgb(86 63 30 / 55%), rgb(13 14 18 / 60%) 50%, rgb(95 28 54 / 55%)),
+    linear-gradient(rgb(27 18 25 / 90%), rgb(13 14 18 / 90%));
+  --rim-card: inset 0 1px 0 rgb(255 255 255 / 27%), inset 0 -1px 0 rgb(255 255 255 / 14%),
+    inset 0 0 0 1px rgb(255 255 255 / 8%);
+  --glow: 0 0 14px rgb(255 104 98 / 38%);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+
+  --control: 32px;
+  --control-inner: 26px;
+  --radius: 14px;
+  --pill: 999px;
+  --mono: "JetBrains Mono", monospace;
+
+  color-scheme: dark;
+  font-family: "UI", "Inter", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(62% 62% at 86% 5%, rgb(255 150 48 / 42%), transparent),
+    radial-gradient(52% 52% at 8% 30%, rgb(238 44 96 / 36%), transparent),
+    radial-gradient(60% 60% at 92% 102%, rgb(240 60 72 / 30%), transparent),
+    radial-gradient(40% 40% at 30% 110%, rgb(255 170 60 / 22%), transparent),
+    linear-gradient(rgb(27 18 25), rgb(13 14 18));
+  color: var(--text);
+  overflow: hidden;
+  user-select: none;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+/* One geometry for every button: a pill of fixed height, content centered on both axes. */
+.btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  height: var(--control);
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--pill);
+  background: rgb(255 255 255 / 10%);
+  box-shadow: var(--rim-card);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 22%);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn[aria-pressed="true"],
+.btn[aria-pressed="true"]:hover {
+  background: var(--grad-accent);
+  box-shadow: var(--glow), var(--rim-card);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 20%);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--pill);
+}
+
+/* Overlay mode: only the panel is painted, the game shows through. */
+html[data-overlay],
+html[data-overlay] body {
+  background: transparent !important;
+}
+
+/* A Santa hat sticks out above its portrait, so whatever holds one must not cut it off. */
+:has(> .portrait) {
+  overflow: visible !important;
+}
+
+.portrait img {
+  border-radius: 4px;
+}

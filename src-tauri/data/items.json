@@ -1,0 +1,725 @@
+[
+ {
+  "item": "spirit_vessel",
+  "name": "Spirit Vessel",
+  "cost": 2725,
+  "vs": [
+   "heal"
+  ],
+  "role": "support",
+  "stage": "early",
+  "weight": 1.6,
+  "why": {
+   "ru": "Режет восстановление здоровья на 70% на выбранной цели",
+   "uk": "Ріже відновлення здоров’я на 70% на обраній цілі",
+   "en": "Cuts health restoration on the target by 70%"
+  }
+ },
+ {
+  "item": "shivas_guard",
+  "name": "Shiva's Guard",
+  "cost": 4500,
+  "vs": [
+   "attack_carry",
+   "illusions"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 1.0,
+  "why": {
+   "ru": "Замедляет атаки врагов вокруг и наносит урон по площади",
+   "uk": "Сповільнює атаки ворогів навколо та шкодить по площі",
+   "en": "Slows enemy attack speed around you and hits an area"
+  }
+ },
+ {
+  "item": "dust",
+  "name": "Dust of Appearance",
+  "cost": 80,
+  "vs": [
+   "invis"
+  ],
+  "role": "support",
+  "stage": "early",
+  "weight": 1.8,
+  "why": {
+   "ru": "Раскрывает и замедляет невидимых героев",
+   "uk": "Розкриває та сповільнює невидимих героїв",
+   "en": "Reveals and slows invisible heroes"
+  }
+ },
+ {
+  "item": "ward_sentry",
+  "name": "Sentry Ward",
+  "cost": 50,
+  "vs": [
+   "invis"
+  ],
+  "role": "support",
+  "stage": "early",
+  "weight": 1.4,
+  "why": {
+   "ru": "Даёт True Sight в заданной точке",
+   "uk": "Дає True Sight у заданій точці",
+   "en": "Grants True Sight at a chosen spot"
+  }
+ },
+ {
+  "item": "gem",
+  "name": "Gem of True Sight",
+  "cost": 900,
+  "vs": [
+   "invis"
+  ],
+  "role": "any",
+  "stage": "mid",
+  "weight": 1.2,
+  "why": {
+   "ru": "Постоянный True Sight вокруг носителя",
+   "uk": "Постійний True Sight навколо носія",
+   "en": "Permanent True Sight around the carrier"
+  }
+ },
+ {
+  "item": "silver_edge",
+  "name": "Silver Edge",
+  "cost": 5700,
+  "vs": [
+   "passive_reliant"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 1.6,
+  "why": {
+   "ru": "Атака из невидимости отключает пассивные способности",
+   "uk": "Атака з невидимості вимикає пасивні здібності",
+   "en": "Breaking invisibility disables passive abilities"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "angels_demise",
+  "name": "Khanda",
+  "cost": 5600,
+  "vs": [
+   "passive_reliant"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 1.3,
+  "why": {
+   "ru": "Отключает пассивки следующим направленным заклинанием",
+   "uk": "Вимикає пасивки наступним націленим закляттям",
+   "en": "Your next unit-target spell disables passives"
+  }
+ },
+ {
+  "item": "nullifier",
+  "name": "Nullifier",
+  "cost": 4350,
+  "vs": [
+   "save",
+   "heal"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 1.2,
+  "why": {
+   "ru": "Непрерывно развеивает сейвы и бафы на цели",
+   "uk": "Безперервно розвіює сейви та бафи на цілі",
+   "en": "Keeps dispelling saves and buffs on the target"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "lotus_orb",
+  "name": "Lotus Orb",
+  "cost": 3850,
+  "vs": [
+   "stun",
+   "silence",
+   "burst"
+  ],
+  "role": "any",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Отражает направленные заклинания и даёт базовый диспел",
+   "uk": "Відбиває націлені закляття та дає базовий диспел",
+   "en": "Reflects targeted spells and applies a basic dispel"
+  }
+ },
+ {
+  "item": "cyclone",
+  "name": "Eul's Scepter of Divinity",
+  "cost": 2600,
+  "vs": [
+   "silence",
+   "initiation",
+   "mobility"
+  ],
+  "role": "any",
+  "stage": "early",
+  "weight": 1.0,
+  "why": {
+   "ru": "Диспел на себя, спасение и сбивание каста врага",
+   "uk": "Диспел на себе, порятунок і збивання касту ворога",
+   "en": "Self-dispel, escape and interrupt"
+  }
+ },
+ {
+  "item": "wind_waker",
+  "name": "Wind Waker",
+  "cost": 6800,
+  "vs": [
+   "silence",
+   "initiation",
+   "burst"
+  ],
+  "role": "support",
+  "stage": "late",
+  "weight": 1.0,
+  "why": {
+   "ru": "Циклон на союзника или себя: спасает от фокуса",
+   "uk": "Циклон на союзника чи себе: рятує від фокусу",
+   "en": "Cyclone an ally or yourself to escape focus"
+  }
+ },
+ {
+  "item": "force_staff",
+  "name": "Force Staff",
+  "cost": 2200,
+  "vs": [
+   "initiation",
+   "root_leash",
+   "burst"
+  ],
+  "role": "support",
+  "stage": "mid",
+  "weight": 1.2,
+  "why": {
+   "ru": "Выталкивает себя или союзника из опасной зоны",
+   "uk": "Виштовхує себе або союзника з небезпечної зони",
+   "en": "Pushes you or an ally out of danger"
+  }
+ },
+ {
+  "item": "glimmer_cape",
+  "name": "Glimmer Cape",
+  "cost": 2150,
+  "vs": [
+   "burst"
+  ],
+  "role": "support",
+  "stage": "early",
+  "weight": 1.3,
+  "why": {
+   "ru": "Невидимость и барьер от магического урона для союзника",
+   "uk": "Невидимість і бар’єр від магічної шкоди для союзника",
+   "en": "Invisibility and a magic damage barrier for an ally"
+  }
+ },
+ {
+  "item": "guardian_greaves",
+  "name": "Guardian Greaves",
+  "cost": 4350,
+  "vs": [
+   "silence",
+   "root_leash",
+   "heal"
+  ],
+  "role": "support",
+  "stage": "late",
+  "weight": 0.8,
+  "why": {
+   "ru": "Лечит команду и снимает негативные эффекты с вас",
+   "uk": "Лікує команду та знімає негативні ефекти з вас",
+   "en": "Heals the team and clears debuffs from you"
+  }
+ },
+ {
+  "item": "aeon_disk",
+  "name": "Aeon Disk",
+  "cost": 3000,
+  "vs": [
+   "burst"
+  ],
+  "role": "any",
+  "stage": "late",
+  "weight": 1.0,
+  "why": {
+   "ru": "Не даёт убить вас с одного прокаста",
+   "uk": "Не дає вбити вас з одного прокасту",
+   "en": "Stops a one-combo kill"
+  }
+ },
+ {
+  "item": "pipe",
+  "name": "Pipe of Insight",
+  "cost": 3725,
+  "vs": [
+   "aoe",
+   "burst"
+  ],
+  "role": "any",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Барьер от магического урона на всю команду",
+   "uk": "Бар’єр від магічної шкоди на всю команду",
+   "en": "Team-wide magic damage barrier"
+  }
+ },
+ {
+  "item": "black_king_bar",
+  "name": "Black King Bar",
+  "cost": 4050,
+  "vs": [
+   "stun",
+   "silence",
+   "aoe",
+   "initiation"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.3,
+  "why": {
+   "ru": "Защищает от эффектов вражеских заклинаний",
+   "uk": "Захищає від ефектів ворожих заклять",
+   "en": "Blocks the effects of enemy spells"
+  }
+ },
+ {
+  "item": "sphere",
+  "name": "Linken's Sphere",
+  "cost": 4800,
+  "vs": [
+   "stun",
+   "burst",
+   "initiation"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 0.8,
+  "why": {
+   "ru": "Блокирует направленное заклинание",
+   "uk": "Блокує націлене закляття",
+   "en": "Blocks a targeted spell"
+  }
+ },
+ {
+  "item": "manta",
+  "name": "Manta Style",
+  "cost": 4550,
+  "vs": [
+   "silence",
+   "root_leash"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Снимает сайленс и рут базовым диспелом",
+   "uk": "Знімає сайленс і рут базовим диспелом",
+   "en": "Removes silences and roots with a basic dispel"
+  }
+ },
+ {
+  "item": "mage_slayer",
+  "name": "Mage Slayer",
+  "cost": 3100,
+  "vs": [
+   "spell_reliant",
+   "burst"
+  ],
+  "role": "any",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Ваши атаки снижают урон заклинаний врага на 40%",
+   "uk": "Ваші атаки знижують шкоду заклять ворога на 40%",
+   "en": "Your attacks cut enemy spell damage by 40%"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "eternal_shroud",
+  "name": "Eternal Shroud",
+  "cost": 3900,
+  "vs": [
+   "aoe",
+   "burst"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 0.8,
+  "why": {
+   "ru": "Переживать магический урон и восполнять ману",
+   "uk": "Переживати магічну шкоду та поповнювати ману",
+   "en": "Survive magic damage and regain mana"
+  }
+ },
+ {
+  "item": "infused_raindrop",
+  "name": "Infused Raindrops",
+  "cost": 225,
+  "vs": [
+   "burst",
+   "aoe"
+  ],
+  "role": "any",
+  "stage": "early",
+  "weight": 0.7,
+  "why": {
+   "ru": "Дешёвая защита от магии на лайне",
+   "uk": "Дешевий захист від магії на лайні",
+   "en": "Cheap magic protection in lane"
+  }
+ },
+ {
+  "item": "magic_wand",
+  "name": "Magic Wand",
+  "cost": 460,
+  "vs": [
+   "spell_reliant"
+  ],
+  "role": "any",
+  "stage": "early",
+  "weight": 0.8,
+  "why": {
+   "ru": "Много заряжается против героев, часто кастующих",
+   "uk": "Швидко заряджається проти героїв, що часто кастують",
+   "en": "Charges fast against frequent casters"
+  }
+ },
+ {
+  "item": "ghost",
+  "name": "Ghost Scepter",
+  "cost": 1500,
+  "vs": [
+   "attack_carry"
+  ],
+  "role": "support",
+  "stage": "early",
+  "weight": 1.3,
+  "why": {
+   "ru": "Иммунитет к физическому урону против керри с руки",
+   "uk": "Імунітет до фізичної шкоди проти керрі з руки",
+   "en": "Physical immunity against right-click carries"
+  }
+ },
+ {
+  "item": "heavens_halberd",
+  "name": "Heaven's Halberd",
+  "cost": 2400,
+  "vs": [
+   "attack_carry"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.2,
+  "why": {
+   "ru": "Обезоруживает вражеского керри",
+   "uk": "Обеззброює ворожого керрі",
+   "en": "Disarms the enemy carry"
+  }
+ },
+ {
+  "item": "solar_crest",
+  "name": "Solar Crest",
+  "cost": 2575,
+  "vs": [
+   "attack_carry"
+  ],
+  "role": "support",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Барьер от физического урона и броня союзнику",
+   "uk": "Бар’єр від фізичної шкоди та броня союзнику",
+   "en": "Armor and a physical barrier for an ally"
+  }
+ },
+ {
+  "item": "crimson_guard",
+  "name": "Crimson Guard",
+  "cost": 3725,
+  "vs": [
+   "summons",
+   "illusions",
+   "attack_carry"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Блокирует урон атак команде и зданиям",
+   "uk": "Блокує шкоду атак команді та будівлям",
+   "en": "Blocks attack damage for team and buildings"
+  }
+ },
+ {
+  "item": "assault",
+  "name": "Assault Cuirass",
+  "cost": 5125,
+  "vs": [
+   "attack_carry",
+   "push"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 0.8,
+  "why": {
+   "ru": "Аура брони команде и снижение брони врагам",
+   "uk": "Аура броні команді та зниження броні ворогам",
+   "en": "Armor aura for allies, armor reduction for enemies"
+  }
+ },
+ {
+  "item": "blade_mail",
+  "name": "Blade Mail",
+  "cost": 2350,
+  "vs": [
+   "attack_carry",
+   "burst"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Возвращает урон тому, кто фокусит вас",
+   "uk": "Повертає шкоду тому, хто фокусить вас",
+   "en": "Returns damage to whoever focuses you"
+  }
+ },
+ {
+  "item": "monkey_king_bar",
+  "name": "Monkey King Bar",
+  "cost": 5000,
+  "vs": [
+   "evasion"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 1.8,
+  "why": {
+   "ru": "Атаки пробивают уклонение",
+   "uk": "Атаки пробивають ухилення",
+   "en": "Attacks pierce evasion"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "bfury",
+  "name": "Battle Fury",
+  "cost": 3900,
+  "vs": [
+   "illusions",
+   "summons"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.3,
+  "why": {
+   "ru": "Cleave быстро убивает иллюзии и призванных (только ближний бой)",
+   "uk": "Cleave швидко вбиває ілюзії та призваних (лише ближній бій)",
+   "en": "Cleave clears illusions and summons (melee only)"
+  },
+  "attackOnly": true,
+  "meleeOnly": true
+ },
+ {
+  "item": "mjollnir",
+  "name": "Mjollnir",
+  "cost": 5500,
+  "vs": [
+   "illusions",
+   "summons"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.3,
+  "why": {
+   "ru": "Цепная молния по группам юнитов",
+   "uk": "Ланцюгова блискавка по групах юнітів",
+   "en": "Chain lightning against groups"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "radiance",
+  "name": "Radiance",
+  "cost": 4700,
+  "vs": [
+   "illusions",
+   "evasion",
+   "invis"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Урон по площади по иллюзиям; выдаёт невидимых рядом",
+   "uk": "Шкода по площі по ілюзіях; видає невидимих поруч",
+   "en": "Area burn against illusions"
+  }
+ },
+ {
+  "item": "sheepstick",
+  "name": "Scythe of Vyse",
+  "cost": 5200,
+  "vs": [
+   "mobility",
+   "spell_reliant",
+   "evasion"
+  ],
+  "role": "any",
+  "stage": "late",
+  "weight": 1.5,
+  "why": {
+   "ru": "Мгновенный хекс: не даёт уйти и колдовать",
+   "uk": "Миттєвий хекс: не дає втекти й чаклувати",
+   "en": "Instant hex: no escape, no spells"
+  }
+ },
+ {
+  "item": "orchid",
+  "name": "Orchid Malevolence",
+  "cost": 3275,
+  "vs": [
+   "mobility",
+   "spell_reliant"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 1.3,
+  "why": {
+   "ru": "Сайленс мобильных героев и кастеров",
+   "uk": "Сайленс мобільних героїв і кастерів",
+   "en": "Silences mobile heroes and casters"
+  }
+ },
+ {
+  "item": "bloodthorn",
+  "name": "Bloodthorn",
+  "cost": 6250,
+  "vs": [
+   "mobility",
+   "spell_reliant",
+   "evasion"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 1.1,
+  "why": {
+   "ru": "Сайленс и усиленный урон по цели",
+   "uk": "Сайленс і посилена шкода по цілі",
+   "en": "Silence plus amplified damage"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "rod_of_atos",
+  "name": "Rod of Atos",
+  "cost": 2250,
+  "vs": [
+   "mobility"
+  ],
+  "role": "support",
+  "stage": "early",
+  "weight": 1.0,
+  "why": {
+   "ru": "Рут: мобильный герой не убежит",
+   "uk": "Рут: мобільний герой не втече",
+   "en": "Roots a mobile hero"
+  }
+ },
+ {
+  "item": "gungir",
+  "name": "Gleipnir",
+  "cost": 4650,
+  "vs": [
+   "mobility",
+   "illusions",
+   "summons"
+  ],
+  "role": "any",
+  "stage": "mid",
+  "weight": 1.0,
+  "why": {
+   "ru": "Рут по площади",
+   "uk": "Рут по площі",
+   "en": "Area root"
+  }
+ },
+ {
+  "item": "abyssal_blade",
+  "name": "Abyssal Blade",
+  "cost": 6150,
+  "vs": [
+   "mobility",
+   "frontline"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 1.0,
+  "why": {
+   "ru": "Стан сквозь BKB",
+   "uk": "Стан крізь BKB",
+   "en": "Stun that pierces debuff immunity"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "diffusal_blade",
+  "name": "Diffusal Blade",
+  "cost": 2500,
+  "vs": [
+   "spell_reliant"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 0.9,
+  "why": {
+   "ru": "Выжигает ману и замедляет",
+   "uk": "Випалює ману та сповільнює",
+   "en": "Burns mana and slows"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "skadi",
+  "name": "Eye of Skadi",
+  "cost": 5900,
+  "vs": [
+   "frontline",
+   "heal"
+  ],
+  "role": "core",
+  "stage": "late",
+  "weight": 1.0,
+  "why": {
+   "ru": "Сильно замедляет танков и снижает их восстановление",
+   "uk": "Сильно сповільнює танків і знижує їх відновлення",
+   "en": "Heavy slow and reduced restoration on tanks"
+  },
+  "attackOnly": true
+ },
+ {
+  "item": "desolator",
+  "name": "Desolator",
+  "cost": 3500,
+  "vs": [
+   "frontline"
+  ],
+  "role": "core",
+  "stage": "mid",
+  "weight": 0.8,
+  "why": {
+   "ru": "Снижает броню танков",
+   "uk": "Знижує броню танків",
+   "en": "Lowers tank armor"
+  },
+  "attackOnly": true
+ }
+]
