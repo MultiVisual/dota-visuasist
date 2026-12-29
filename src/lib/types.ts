@@ -191,6 +191,7 @@ export interface ScanResult {
 }
 
 export interface GsiStatus {
+  listenerError?: string | null;
   connected: boolean;
   matchId: string;
   drafting: boolean;

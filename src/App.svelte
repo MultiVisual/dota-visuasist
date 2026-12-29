@@ -2,7 +2,7 @@
   import logo from "./assets/logo.png";
   import { onMount, untrack } from "svelte";
   import { listen } from "@tauri-apps/api/event";
-  import { errorKind, getHeroes, getPatch, setOverlay, setOverlayOptions, setReminders, setWindowMode } from "./lib/api";
+  import { errorDetail, errorKind, getHeroes, getPatch, setOverlay, setOverlayOptions, setReminders, setWindowMode } from "./lib/api";
   import { newYear } from "./lib/holiday";
   import { fill, t } from "./lib/i18n.svelte";
   import { loadSettingsFile, saveSettings, settings } from "./lib/settings.svelte";
@@ -32,7 +32,9 @@
   let heroes = $state.raw<Loaded<HeroRow[]> | null>(null);
   let patch = $state.raw<Loaded<Patch> | null>(null);
   let error = $state<ErrorKind | null>(null);
-  let loading = $state(false);
+  let loading = $state(true);
+  let detail = $state("");
+  let profileError = $state("");
   let request = 0;
   let shownBracket = settings.bracket;
 
@@ -44,6 +46,7 @@
     shownBracket = bracket;
     loading = true;
     error = null;
+    detail = "";
     // The patch label is secondary: its failure must not hide the heroes.
     getPatch(force).then(
       (result) => (patch = result),
@@ -52,6 +55,7 @@
     try {
       const result = await getHeroes(bracket, force);
       if (current === request) {
+        if (!result.data.length) throw new Error(t("noHeroes"));
         heroes = result;
         catalog.heroes = result.data;
       }
@@ -60,6 +64,7 @@
     } catch (e) {
       if (current === request) {
         error = errorKind(e);
+        detail = errorDetail(e);
         // Never show another bracket's numbers under the new selection.
         heroes = null;
       }
@@ -123,7 +128,7 @@
       .catch((e) => console.error(e))
       .finally(applyWindowMode);
     reload(false);
-    loadUserData().catch((e) => (error = errorKind(e)));
+    loadUserData().catch((e) => (profileError = errorDetail(e) || t("error_storage")));
     return () => {
       unlisten.then((stop) => stop());
       panels.then((stop) => stop());
@@ -188,7 +193,7 @@
         {#if loading}
           <p>{t("loading")}</p>
         {:else}
-          <p>{t(`error_${error ?? "unknown"}`)}</p>
+          <p role="alert">{detail || (error && error !== "unknown" ? t(`error_${error}`) : t("noHeroes"))}</p>
           <button type="button" class="btn" onclick={() => reload(true)}>{t("retry")}</button>
         {/if}
       </div>
@@ -215,6 +220,7 @@
         {t(`source_${heroes.source}`)} · {t("updated")}: {updated}
       </span>
     {/if}
+    {#if profileError}<span class="warning ellipsis" title={profileError}>{profileError}</span>{/if}
     {#if warning}
       <span class="warning ellipsis" title={t(`error_${warning}`)}>{t(`error_${warning}`)}</span>
     {/if}

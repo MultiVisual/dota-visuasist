@@ -70,7 +70,14 @@ export const scanScreen = (captains: boolean) => invoke<ScanResult>("scan_screen
 
 export const gsiStatus = () => invoke<GsiStatus>("gsi_status");
 
-export const installGsi = () => invoke<string>("install_gsi");
+export const installGsi = (folder = "") => invoke<string>("install_gsi", { folder });
+
+export function errorDetail(e: unknown): string {
+  if (typeof e === "string") return e.trim();
+  if (e && typeof e === "object" && "message" in e && typeof e.message === "string")
+    return e.message.trim();
+  return "";
+}
 
 export const saveCapture = () => invoke<{ path: string }>("save_capture");
 

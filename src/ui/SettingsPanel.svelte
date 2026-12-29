@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { errorKind, installGsi, saveCapture } from "../lib/api";
+  import { onMount } from "svelte";
+  import { errorDetail, gsiStatus, errorKind, installGsi, saveCapture } from "../lib/api";
   import { t } from "../lib/i18n.svelte";
   import { saveSettings, settings, SKINS, type Lang } from "../lib/settings.svelte";
   import { catalog } from "../lib/store.svelte";
@@ -26,11 +27,31 @@
   }
 
   let gsi = $state("");
-  function connectGame() {
-    installGsi().then(
-      (path) => (gsi = `${path}\n${t("gsiLaunch")}`),
-      () => (gsi = t("gsiFailed")),
+  let folder = $state("");
+  let busy = $state(false);
+  let live = $state(false);
+  let failure = $state("");
+  onMount(() => {
+    try { folder = localStorage.getItem("dotaFolder") ?? ""; } catch { /* optional */ }
+    const poll = () => gsiStatus().then(
+      (s) => { live = s.connected; failure = s.listenerError ?? ""; },
+      (e) => { live = false; failure = errorDetail(e) || t("gsiFailed"); },
     );
+    poll();
+    const timer = setInterval(poll, 3000);
+    return () => clearInterval(timer);
+  });
+
+  async function connectGame() {
+    busy = true;
+    gsi = "";
+    try {
+      const path = await installGsi(folder.trim());
+      try { localStorage.setItem("dotaFolder", folder.trim()); } catch { /* optional */ }
+      gsi = path + "\n" + t("gsiLaunch");
+    } catch (e) {
+      gsi = errorDetail(e) || t("gsiFailed");
+    } finally { busy = false; }
   }
 
   function setLang(lang: Lang) {
@@ -74,11 +95,17 @@
   <button type="button" class="btn" onclick={snapshot}>{t("captureButton")}</button>
   {#if saved}<p role="status">{saved}</p>{/if}
   <h2>{t("gsiTitle")}</h2>
-  <button type="button" class="btn" onclick={connectGame}>{t("gsiButton")}</button>
+  <p role="status">{failure || (live ? t("liveGame") : t("waitingGame"))}</p>
+  <label>{t("gameFolder")}
+    <input type="text" bind:value={folder} disabled={busy} placeholder="D:\SteamLibrary\steamapps\common\dota 2 beta" />
+  </label>
+  <button type="button" class="btn" disabled={busy} onclick={connectGame}>{busy ? "… " : ""}{t("gsiButton")}</button>
   {#if gsi}<p class="gsi" role="status">{gsi}</p>{/if}
 </section>
 
 <style>
+  label { width: min(100%, 480px); font-size: 13px; }
+  input { display: block; width: 100%; padding: 8px; margin-top: 6px; user-select: text; }
   .gsi {
     white-space: pre-line;
     overflow-wrap: anywhere;
