@@ -8,13 +8,13 @@ const dir = path.join(root,'game','dota');
 fs.mkdirSync(path.join(dir,'cfg'),{recursive:true});
 fs.writeFileSync(path.join(dir,'gameinfo.gi'),'');
 const app = spawn(path.resolve('DotaVisuAsist.exe'),[],{
-  env:{...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:'--remote-debugging-port=9333'},
+  env:{...process.env, WEBVIEW2_USER_DATA_FOLDER:path.resolve("test-wv"), WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:'--remote-debugging-port=9333'},
   stdio:'inherit'
 });
 let socket;
 let attempt=0;
 async function until(fn,label) {
-  for(let n=0;n<80;n++) {
+  for(let n=0;n<38;n++) {
     if(app.exitCode!==null) throw Error('App exited '+app.exitCode);
     const v=await fn();
     if(v) return v;
@@ -39,7 +39,7 @@ async function ui(expression) {
 try {
   await until(async()=>{
     attempt++;const pages=await fetch('http://127.0.0.1:9333/json').then(r=>r.json()).catch(e=>{if(attempt%10===0)console.log(e.message,e.cause?.message);return []});
-    if(attempt%10===0)console.log('Pages',pages.map(p=>[p.type,p.url,p.title]));
+    if(attempt===10)console.log(app.pid,app.signalCode,execFileSync('powershell.exe',['-NoProfile','-Command',`Get-Process -Id ${app.pid} | Format-List Name,MainWindowTitle,Responding,Path; Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine; netstat -ano | Select-String '3000|9333'`]).toString());
     for(const page of pages.filter(p=>p.type==='page')) {
       socket=new WebSocket(page.webSocketDebuggerUrl);
       await new Promise((ok,fail)=>{socket.onopen=ok;socket.onerror=fail});
