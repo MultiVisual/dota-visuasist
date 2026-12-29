@@ -1,0 +1,48 @@
+name: Verify Windows binary and publish v1.0.1
+on:
+  push:
+    branches: [verify/windows-101]
+permissions:
+  contents: read
+  actions: read
+env:
+  BUILD_SHA: 66dfacd83caa04e9caf1cad3b8c2b260ead227a7
+  BUILD_RUN: '52549519501'
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Require successful Windows tests and build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh run view "$BUILD_RUN" --json headSha --jq .headSha)" = "$BUILD_SHA"
+          while [ "$(gh run view "$BUILD_RUN" --json status --jq .status)" != completed ]; do sleep 25; done
+          test "$(gh run view "$BUILD_RUN" --json conclusion --jq .conclusion)" = success
+          gh run download "$BUILD_RUN" -n DotaVisuAsist
+      - run: node .github/smoke.mjs
+  publish:
+    needs: smoke
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Release the exact Windows artifact tested above
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          gh run download "$BUILD_RUN" -n DotaVisuAsist
+          sha256sum DotaVisuAsist.exe > SHA256SUMS.txt
+          gh release create v1.0.1 DotaVisuAsist.exe SHA256SUMS.txt --target "$BUILD_SHA" --title "Dota VisuAsist 1.0.1" --notes "Исправлено сообщение при запуске. Настройки → Подключить Dota 2: автопоиск Steam, ручной путь к dota 2 beta, статус GSI. Закройте старую версию, добавьте -gamestateintegration в параметры запуска Dota 2 и перезапустите игру. Проверено на Windows с имитацией данных GSI."
