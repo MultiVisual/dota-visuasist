@@ -8,7 +8,7 @@ $app=Start-Process .\DotaVisuAsist.exe -PassThru
 function Elements {
   $app.Refresh()
   if($app.HasExited){throw "Early exit"}
-  if(!$app.MainWindowHandle){return}
+  if($app.MainWindowHandle -eq [IntPtr]::Zero){return}
   $w=[Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
   $w.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
 }
