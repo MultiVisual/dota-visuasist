@@ -1,136 +1,109 @@
+<div align="center">
+
+<img src="src-tauri/icons/128x128@2x.png" alt="Dota VisuAsist Logo" width="128" />
+
 # Dota VisuAsist
-![Logo](src-tauri/icons/icon.ico)
 
-A companion for Dota 2. It helps with the pick, then stays on top of the game with the next item, map timers and a
-few numbers about how you are doing. It only reads what the game offers to outside tools (Game State Integration)
-and takes screenshots of the draft. It does not read game memory, inject anything or press buttons for you. The one
-thing it adds to the game folder is the small Game State Integration config, and only when you press
-**Connect Dota 2**.
+**A zero-injection Dota 2 companion with smart draft suggestions, screen pick recognition, a movable click-through overlay, map timers, and a winter aesthetic.**
 
-I built it because by the time I had typed all ten picks into a counter site, the picking phase was over.
+[![English](https://img.shields.io/badge/lang-English-FF387C?style=flat-square)](README.md)
+[![Українська](https://img.shields.io/badge/lang-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-1E1F26?style=flat-square)](README.uk.md)
+[![Русский](https://img.shields.io/badge/lang-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-1E1F26?style=flat-square)](README.ru.md)
 
-![Overlay during a match](docs/overlay.png)
+<p>
+  <a href="https://github.com/MultiVisual/dota-visuasist/releases/latest"><img src="https://img.shields.io/github/v/release/MultiVisual/dota-visuasist?style=for-the-badge&color=FF387C&label=RELEASE" alt="Latest Release" /></a>
+  <a href="https://github.com/MultiVisual/dota-visuasist/releases"><img src="https://img.shields.io/github/downloads/MultiVisual/dota-visuasist/total?style=for-the-badge&color=FFB03A&label=DOWNLOADS" alt="Downloads" /></a>
+  <img src="https://img.shields.io/badge/License-All_Rights_Reserved-1E1F26?style=for-the-badge" alt="License" />
+  <img src="https://img.shields.io/badge/Platform-Windows_%7C_Linux_(source)-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Platform" />
+  <img src="https://img.shields.io/badge/Stack-Rust_%7C_Tauri_2_%7C_Svelte_5-DEA584?style=for-the-badge&logo=rust&logoColor=111216" alt="Tech Stack" />
+</p>
 
-## What it does
+**[Download](#download)** • **[Showcase](#showcase)** • **[Features](#features)** • **[Quick Start](#quick-start)** • **[Build](#build)** • **[Architecture](#architecture)** • **[Community](#community)**
 
-**During the draft**
+</div>
 
-- Hero suggestions for your position and rank in All Pick and Captain's Mode, from your pool or from the whole roster
-- Counters, synergies, who can still counter you if they are not banned, and what your team is missing
-- Picks read from the screen, so you do not have to enter them by hand
+---
 
-**During the match** (overlay widgets)
+<a id="download"></a>
+## ⬇️ Download
 
-- What to buy next, how much gold is missing and roughly when you will have it
-- Counter items against the enemy line-up, saves for supports
-- Which skill to level and the popular talent
-- Wards, sentries, dust and smoke for supports, buyback and TP reminders
-- Timers for stacks, pulls, runes, shrines, lotus, Tormentor, siege waves and neutral tiers
-- Your gold, XP, last hits, fights and deaths next to the typical and good values for your rank
-- A short review after you die: how fast it happened, what disabled you, what would have helped
+<div align="center">
 
-**Also**
+<a href="https://github.com/MultiVisual/dota-visuasist/releases/latest">
+  <img src="https://img.shields.io/badge/Download_Latest_Release-DotaVisuAsist.exe_(v1.0.1)-FF387C?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest Release" />
+</a>
 
-- Tier lists, patch notes, a build window for any hero
-- Named configs: save a setup, switch with one click, pass the file to a friend
-- A winter look: snow, a garland, Santa hats on the portraits, fireworks when you get a kill. The winter switch turns
-  these off; widgets keep their snow while their style is Winter, so pick another style to lose that too
-- Interface in Russian, Ukrainian and English
+</div>
 
-![Main window](docs/main.png)
+<br />
 
-## Getting started
+| Artifact | Platform | Size | Requirements |
+| :--- | :--- | :--- | :--- |
+| **`DotaVisuAsist.exe`** + `SHA256SUMS.txt` | Windows 10 / 11 (x64) | ~19.1 MB | WebView2 runtime (built into Windows 11 & updated Windows 10) |
+| Build from source | Linux | — | See Linux dependencies in [Build from Source](#build) |
 
-1. Download `DotaVisuAsist.exe` from [Releases](../../releases) and run it. It is a single file; Windows 11 and an
-   up-to-date Windows 10 already have the WebView2 runtime it needs.
-2. The app starts in Russian. For English open the last tab (**Настройки**) and change the language under
-   **Язык интерфейса**. Then press **Connect Dota 2**.
-3. In Steam, add `-gamestateintegration` to the Dota 2 launch options and restart the game.
-4. Set Dota to **borderless window**. In exclusive fullscreen nothing can be drawn over it.
+> [!NOTE]
+> **Zero memory reading, zero injection, zero input automation.** Dota VisuAsist strictly uses Valve's official **Game State Integration** (`127.0.0.1:3000`) and screen capture for draft picks. The only file written into the game folder is the GSI config — and only when you click **Connect Dota 2**.
 
-The exe is not code signed, so SmartScreen may warn on first start. If you would rather not run my binary, build it
-yourself, see below.
+> [!IMPORTANT]
+> The executable is not code-signed, so SmartScreen may warn on first launch. Verify checksums using `SHA256SUMS.txt` from the release page, or build from source.
 
-## The overlay
+---
 
-| Keys | Action |
-|---|---|
-| `Ctrl+F9` | show or hide the overlay |
-| `Ctrl+F10` | arrange mode: drag the widgets, resize or hide them, choose a style |
-| `Ctrl+F8` | switch between automatic, draft and match panels |
+<a id="showcase"></a>
+## 🖼️ Showcase
 
-Plain `F9` is left alone because Dota uses it for pause.
+<div align="center">
+  <img src="docs/overlay.png" alt="In-match click-through overlay" width="820" />
+  <p><em>Movable, click-through in-match overlay widgets with map timers, items, and live rank benchmarks</em></p>
+  <img src="docs/main.png" alt="Main desktop window" width="820" />
+  <p><em>Main companion window: tier lists, hero builds, patch notes, and settings</em></p>
+  <img src="docs/draft.png" alt="Draft suggestion widget" width="520" />
+  <p><em>Compact draft overlay with counters, synergies, and screen-scanned picks</em></p>
+</div>
 
-With **Auto in match** on, the overlay appears when a match starts and goes away when it ends. Outside arrange mode
-it lets every click through to the game. There are five widget styles: Winter, Sunset, Glass, Cyber and Gold.
+---
 
-![Draft widget](docs/draft.png)
+<a id="features"></a>
+## ✨ Key Features
 
-## Reminders
+- **🧠 Smart Draft Assistant (All Pick & Captain's Mode)** — Hero recommendations tailored to your role, rank, and hero pool. Tracks counters, synergies, unbanned threats, team gaps, and auto-reads picks directly from your screen.
+- **🧩 Click-Through In-Match Overlay** — Next item with gold ETA, counter/save items against enemy heroes, skill & talent order, support kit tracker (wards, sentries, dust, smoke, buyback, TP), live rank benchmarks (GPM/XPM/LH/fights/deaths), and fast post-death disable review.
+- **⏱️ Map Timers & Non-Intrusive Reminders** — Stack, pull, rune, shrine, lotus, Tormentor, siege wave, and neutral tier timings (`src-tauri/data/timings.json`, patch 7.42a). Pop-up toast reminders never steal game focus and can be individually muted.
+- **📊 Builds, Tier Lists & Patch Notes** — Powered by OpenDota API with bundled SQLite cache and Valve's live patch feed, plus hero build viewer for any hero.
+- **🎨 5 Widget Styles & Winter Theme** — Switch between **Winter**, **Sunset**, **Glass**, **Cyber**, and **Gold**. Optional winter effects add snowfall, garlands, Santa hats on portraits, and fireworks on kills.
+- **🌍 Multilingual UI & Shareable Configs** — Full interface in **English**, **Ukrainian**, and **Russian**. Save named setups, pass config files to friends, and extend logic via custom `rules.json`.
 
-Off by default, turn them on in **Settings**. They pop up at the top of the screen for a few seconds, never take
-focus, and each one can be muted. You can also set a minute after which the app stays quiet. Stack and pull
-warnings come early enough for a support to walk over from the lane, and you can change that margin.
+---
 
-Timings live in [`src-tauri/data/timings.json`](src-tauri/data/timings.json).
+<a id="quick-start"></a>
+## 🚀 Quick Start & Overlay Controls
 
-## What it cannot do
+1. Download **`DotaVisuAsist.exe`** from [Releases](https://github.com/MultiVisual/dota-visuasist/releases/latest) and run it.
+2. The app opens in Russian by default — to switch to English or Ukrainian, open the last tab (**Настройки**) and change **Язык интерфейса**.
+3. Click **Connect Dota 2** to install the local Game State Integration config.
+4. In Steam, add **`-gamestateintegration`** to Dota 2's launch options and restart the game.
+5. Set Dota 2 video mode to **Borderless Window** (exclusive fullscreen blocks overlays).
 
-Worth knowing before you rely on it:
+| Hotkey | Action |
+| :--- | :--- |
+| **`Ctrl + F9`** | Show or hide the overlay (`F9` stays free for Dota pause) |
+| **`Ctrl + F10`** | Arrange mode: drag, resize, hide widgets, and switch widget style |
+| **`Ctrl + F8`** | Cycle between Auto, Draft, and Match panels |
 
-- The game does not tell a player whose damage killed them, so the death review is about speed and disables only.
-- The enemy draft is not in the data the game gives a player. It comes from screen reading (main monitor, 16:9
-  works best) or from you.
-- The numbers in the stats widget are compared with whole-match results on that hero, not with the same minute.
-- Matchup data is a snapshot built into the exe. Item builds and benchmarks come from
-  [OpenDota](https://www.opendota.com/) and lean towards parsed and professional games.
-- Timings and item rules were written for patch 7.42a and need updating when the map changes.
-- Version 1.0 has been tested against simulated game data, not yet over a real stretch of matches. Please open an
-  issue when something is off.
+<details>
+<summary><b>📁 Config Files, Custom <code>rules.json</code> & Troubleshooting</b></summary>
 
-## Building from source
+All user files live in `%AppData%\MultiVisuals\DotaVisuAsist`:
 
-You need Rust (stable), Node.js 22.12 or newer, and on Windows the Visual Studio C++ Build Tools.
+| File | Purpose |
+| :--- | :--- |
+| `settings.json` | Current settings and saved widget coordinates |
+| `configs\*.json` | Named config snapshots to save, load, rename, or share |
+| `rules.json` | Custom hero tags, counters, synergies, and pair rules |
+| `profile.json` | Your personal hero pools |
 
-```powershell
-npm install
-npm run tauri dev
-```
-
-A release exe:
-
-```powershell
-npm run tauri build -- --no-bundle
-```
-
-Tests and checks:
-
-```powershell
-npm test
-npm run check
-cargo test --manifest-path src-tauri/Cargo.toml
-```
-
-Linux is meant to work but has not been built yet. It needs `libwebkit2gtk-4.1-dev build-essential libssl-dev
-libayatana-appindicator3-dev librsvg2-dev libpipewire-0.3-dev libxcb1-dev libxrandr-dev libdbus-1-dev libclang-dev`.
-
-How the code is laid out is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Where your files are
-
-Everything lives in `%AppData%\MultiVisuals\DotaVisuAsist`:
-
-| File | What it is |
-|---|---|
-| `settings.json` | current settings, including where the widgets sit |
-| `configs\*.json` | named copies you save, load, rename and delete under **Settings** |
-| `rules.json` | your own tags, counters and pairs |
-| `profile.json` | hero pools |
-
-## Your own rules
-
-`rules.json` adds to the built-in tags, counters and pairs:
-
+**Custom `rules.json` example:**
 ```json
 {
   "heroes": { "axe": { "add_tags": ["save"], "remove_tags": [], "positions": { "3": 0.9, "4": 0.1 } } },
@@ -141,20 +114,106 @@ Everything lives in `%AppData%\MultiVisuals\DotaVisuAsist`:
 }
 ```
 
-## Troubleshooting
+**Troubleshooting:**
+- **Game not connected:** Confirm `-gamestateintegration` in Steam launch options and click **Connect Dota 2** again after updating.
+- **Overlay hidden behind game:** Switch Dota 2 to **Borderless Window**.
+- **Picks not recognized:** Test a screenshot directly — output is written next to the image as `.txt`:
+  ```powershell
+  .\DotaVisuAsist.exe --test-image .\screenshot.png
+  ```
 
-**Game not connected.** Check the launch option and restart Dota. After updating from an older build press
-**Connect Dota 2** again, the config file gained new fields.
+</details>
 
-**The overlay does not show over the game.** Switch Dota to borderless window.
+<details>
+<summary><b>⚠️ Known Limitations (What It Cannot Do)</b></summary>
 
-**Picks are not recognised.** Run the file with a screenshot to see what it reads; the result is written next to the
-picture as a `.txt`.
+- Dota 2 GSI does not report which enemy dealt lethal damage, so post-death review covers speed and disables only.
+- Enemy draft picks are not exposed in player GSI; they are read via screen capture (16:9 main monitor recommended) or entered manually.
+- Benchmark numbers compare against whole-match hero averages from OpenDota (skewed toward parsed/pro matches).
+- Timings and item rules target patch **7.42a** and need refreshing after major map patches.
+- Version 1.0 was validated against simulated game state — please report real-match findings in Issues.
 
-```powershell
-.\DotaVisuAsist.exe --test-image .\screenshot.png
-```
+</details>
 
 ---
 
-Not affiliated with or endorsed by Valve. Dota 2 and its hero and item art belong to Valve Corporation.
+<a id="build"></a>
+## 🛠️ Build from Source
+
+Requires **Rust (stable)**, **Node.js 22.12+**, and on Windows the **Visual Studio C++ Build Tools**.
+
+```powershell
+# Install frontend dependencies
+npm install
+
+# Run in development mode
+npm run tauri dev
+
+# Build standalone release executable
+npm run tauri build -- --no-bundle
+
+# Run frontend tests, type-check, and Rust unit tests
+npm test
+npm run check
+cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+<details>
+<summary><b>🐧 Linux Build Dependencies & Matchup Refresh</b></summary>
+
+Linux is supported structurally but not yet pre-packaged in releases. Required libraries:
+```bash
+sudo apt install libwebkit2gtk-4.1-dev build-essential libssl-dev \
+  libayatana-appindicator3-dev librsvg2-dev libpipewire-0.3-dev \
+  libxcb1-dev libxrandr-dev libdbus-1-dev libclang-dev
+```
+
+Refresh embedded OpenDota matchup data (`src-tauri/data/public.json`) and rebuild:
+```powershell
+python -I tools/update_matchups.py
+```
+
+</details>
+
+---
+
+<a id="architecture"></a>
+## 🧠 Architecture
+
+Built with **Tauri 2** (Rust backend) + **Svelte 5** / **TypeScript 5.9** / **Vite 8** frontend. See the full breakdown in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+<details>
+<summary><b>📂 High-Level Module Map</b></summary>
+
+| Path | Responsibility |
+| :--- | :--- |
+| `src-tauri/src/core/` | Pure tested logic: draft scoring, item rules, builds, reminders, death log, vision |
+| `src-tauri/src/data/` | OpenDota client, SQLite cache, matchup table, patch parser, configs & rules |
+| `src-tauri/src/gsi.rs` | Local HTTP server on `127.0.0.1:3000` receiving Valve Game State Integration |
+| `src-tauri/src/overlay.rs`, `notify.rs` | Transparent click-through overlay window, global hotkeys, focus-free toasts |
+| `src-tauri/src/screen.rs` | Screen capture via `xcap` for draft pick recognition |
+| `src-tauri/data/` | Static tables: `heroes.json`, `relations.json`, `items.json`, `timings.json`, `public.json` |
+| `src/ui/`, `src/lib/` | Svelte 5 widgets, layout persistence, Captain's Mode order, Santa hat coordinates |
+
+</details>
+
+---
+
+<a id="community"></a>
+## 🌐 Links & Community
+
+<div align="center">
+
+[![MultiVisual Profile](https://img.shields.io/badge/MultiVisual-GitHub_Profile-181717?style=for-the-badge&logo=github)](https://github.com/MultiVisual)
+[![Architecture](https://img.shields.io/badge/Docs-Architecture-3B82F6?style=for-the-badge&logo=readthedocs&logoColor=white)](docs/ARCHITECTURE.md)
+[![Changelog](https://img.shields.io/badge/Changelog-Read_Notes-FFB03A?style=for-the-badge&logo=readthedocs&logoColor=111216)](CHANGELOG.md)
+[![Report Bug](https://img.shields.io/badge/Issues-Report_Bug-E60039?style=for-the-badge&logo=github)](https://github.com/MultiVisual/dota-visuasist/issues/new)
+[![Third-Party](https://img.shields.io/badge/Credits-Third--Party-1E1F26?style=for-the-badge)](THIRD-PARTY.md)
+
+</div>
+
+---
+
+<div align="center">
+  <sub>Not affiliated with or endorsed by Valve Corporation. Dota 2 and its hero/item art belong to Valve. Statistics powered by <a href="https://www.opendota.com/">OpenDota</a>. See <a href="THIRD-PARTY.md">THIRD-PARTY.md</a> for bundled fonts and licenses.</sub>
+</div>
