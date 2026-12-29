@@ -16,6 +16,7 @@ use crate::data::error::DataError;
 use crate::notify;
 use crate::overlay;
 
+static BIND_ERROR: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 pub const PORT: u16 = 3000;
 const TOKEN: &str = "draft-assistant";
 const CONFIG_NAME: &str = "gamestate_integration_draftassistant.cfg";
@@ -224,9 +225,12 @@ fn handle(stream: TcpStream, app: &AppHandle) -> std::io::Result<()> {
 pub fn start(app: AppHandle) {
     watch_silence(app.clone());
     std::thread::spawn(move || {
-        let Ok(listener) = TcpListener::bind(("127.0.0.1", PORT)) else {
-            eprintln!("GSI port {PORT} is busy");
-            return;
+        let listener = match TcpListener::bind(("127.0.0.1", PORT)) {
+            Ok(listener) => listener,
+            Err(e) => {
+                let _ = BIND_ERROR.set(format!("GSI 127.0.0.1:{PORT}: {e}"));
+                return;
+            }
         };
         for stream in listener.incoming().flatten() {
             // One broken request must not stop the listener.
@@ -277,6 +281,7 @@ pub fn running() -> Option<Running> {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Status {
+    listener_error: Option<&'static str>,
     connected: bool,
     match_id: String,
     drafting: bool,
@@ -296,6 +301,7 @@ pub fn gsi_status() -> Status {
     let connected = report.is_some();
     let report = report.unwrap_or_default();
     Status {
+        listener_error: BIND_ERROR.get().map(String::as_str),
         connected,
         match_id: report.match_id,
         drafting: report.drafting,
@@ -349,7 +355,40 @@ fn dota_cfg_dir() -> Option<PathBuf> {
         roots.push(PathBuf::from(&home).join(".steam/steam"));
         roots.push(PathBuf::from(&home).join(".local/share/Steam"));
     }
-    for drive in ['C', 'D', 'E', 'F'] {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        for (key, value) in [
+            (r"HKCU\Software\Valve\Steam", "SteamPath"),
+            (r"HKLM\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
+        ] {
+            if let Ok(out) = std::process::Command::new("reg.exe")
+                .args(["query", key, "/v", value])
+                .creation_flags(0x08000000)
+                .output()
+            {
+                if let Some((_, path)) = String::from_utf8_lossy(&out.stdout).split_once("REG_SZ") {
+                    roots.push(PathBuf::from(path.trim()));
+                }
+            }
+        }
+    }
+    for drive in 'A'..='Z' {
+        #[cfg(windows)]
+        {
+            #[link(name = "kernel32")]
+            extern "system" {
+                fn GetDriveTypeW(root: *const u16) -> u32;
+            }
+            let root = [drive as u16, 58, 92, 0];
+            // SAFETY: null-terminated UTF-16 drive root, alive throughout this call.
+            if unsafe { GetDriveTypeW(root.as_ptr()) } != 3 {
+                continue;
+            }
+        }
+        roots.push(PathBuf::from(format!("{drive}:/Games/Steam")));
+        roots.push(PathBuf::from(format!("{drive}:/Games/SteamLibrary")));
+        roots.push(PathBuf::from(format!("{drive}:/Program Files (x86)/Steam")));
         roots.push(PathBuf::from(format!("{drive}:/Steam")));
         roots.push(PathBuf::from(format!("{drive}:/SteamLibrary")));
     }
@@ -362,16 +401,34 @@ fn dota_cfg_dir() -> Option<PathBuf> {
         .into_iter()
         .chain(listed)
         .map(|r| r.join("steamapps/common/dota 2 beta/game/dota/cfg"))
-        .find(|dir| dir.is_dir())
+        .find(|dir| valid_cfg(dir))
+}
+
+fn valid_cfg(dir: &std::path::Path) -> bool {
+    dir.is_dir() && dir.parent().is_some_and(|d| d.join("gameinfo.gi").is_file())
+}
+
+fn manual_cfg(input: &str) -> Option<PathBuf> {
+    let root = PathBuf::from(input.trim().trim_matches('"'));
+    if !root.is_absolute() {
+        return None;
+    }
+    ["game/dota/cfg", "dota/cfg", "cfg", "steamapps/common/dota 2 beta/game/dota/cfg", ""]
+        .iter()
+        .map(|part| root.join(part))
+        .find(|dir| dir.ends_with("dota/cfg") && valid_cfg(dir))
 }
 
 /// Writes the GSI config into the game folder, at the user's request.
 #[tauri::command]
-pub fn install_gsi() -> Result<String, DataError> {
+pub async fn install_gsi(folder: Option<String>) -> Result<String, DataError> {
     let fail = |e: std::io::Error| DataError::Storage(format!("GSI config: {e}"));
-    let dir = dota_cfg_dir()
-        .ok_or_else(|| DataError::Storage("Dota 2 folder not found".into()))?
-        .join("gamestate_integration");
+    let cfg = tauri::async_runtime::spawn_blocking(move || match folder {
+        Some(path) if !path.trim().is_empty() => manual_cfg(&path),
+        _ => dota_cfg_dir(),
+    }).await.map_err(|e| DataError::Storage(e.to_string()))?
+        .ok_or_else(|| DataError::Storage("Dota 2: game/dota/cfg or game/dota/gameinfo.gi not found".into()))?;
+    let dir = cfg.join("gamestate_integration");
     std::fs::create_dir_all(&dir).map_err(fail)?;
     let path = dir.join(CONFIG_NAME);
     std::fs::write(&path, config()).map_err(fail)?;
@@ -381,6 +438,21 @@ pub fn install_gsi() -> Result<String, DataError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn manual_folder_requires_a_game_and_cfg() {
+        let root = std::env::temp_dir().join(format!("gsi-test-{}", std::process::id()));
+        let cfg = root.join("game/dota/cfg");
+        std::fs::create_dir_all(&cfg).unwrap();
+        assert!(manual_cfg(&root.to_string_lossy()).is_none());
+        let info = root.join("game/dota/gameinfo.gi");
+        std::fs::write(&info, "").unwrap();
+        for path in [&root, &cfg] {
+            assert_eq!(manual_cfg(&path.to_string_lossy()).unwrap(), cfg);
+        }
+        std::fs::remove_file(info).unwrap();
+        std::fs::remove_dir_all(root).unwrap();
+    }
 
     #[test]
     fn reads_draft_state_and_checks_the_token() {
