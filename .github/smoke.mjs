@@ -12,6 +12,7 @@ const app = spawn(path.resolve('DotaVisuAsist.exe'),[],{
   stdio:'inherit'
 });
 let socket;
+let attempt=0;
 async function until(fn,label) {
   for(let n=0;n<80;n++) {
     if(app.exitCode!==null) throw Error('App exited '+app.exitCode);
@@ -36,10 +37,12 @@ async function ui(expression) {
 }
 try {
   await until(async()=>{
-    const pages=await fetch('http://127.0.0.1:9333/json/list').then(r=>r.json()).catch(()=>[]);
-    for(const page of pages.filter(p=>p.type==='page' && p.url.includes('tauri.localhost'))) {
+    attempt++;const pages=await fetch('http://127.0.0.1:9333/json').then(r=>r.json()).catch(e=>{if(attempt%10===0)console.log(e.message,e.cause?.message);return []});
+    if(attempt%10===0)console.log('Pages',pages.map(p=>[p.type,p.url,p.title]));
+    for(const page of pages.filter(p=>p.type==='page')) {
       socket=new WebSocket(page.webSocketDebuggerUrl);
       await new Promise((ok,fail)=>{socket.onopen=ok;socket.onerror=fail});
+      if(attempt%10===0)console.log('Body',await ui("document.body?.innerText.slice(0,250)"));
       if(await ui("document.querySelectorAll('nav .tab').length===5")) return true;
       socket.close();
     }
