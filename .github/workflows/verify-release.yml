@@ -41,7 +41,7 @@ jobs:
             Write-Host "Installer exit $($p.ExitCode)"
           }
           Get-ChildItem "$runtime\*\msedgewebview2.exe" | Select-Object FullName
-      - run: node .github/smoke.mjs
+      - run: pwsh -NoProfile -File .github/smoke.ps1
   publish:
     needs: smoke
     runs-on: ubuntu-latest
