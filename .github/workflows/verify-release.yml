@@ -29,6 +29,18 @@ jobs:
           while [ "$(gh run view "$BUILD_RUN" --json status --jq .status)" != completed ]; do sleep 25; done
           test "$(gh run view "$BUILD_RUN" --json conclusion --jq .conclusion)" = success
           gh run download "$BUILD_RUN" -n DotaVisuAsist
+      - name: Ensure Microsoft WebView2 Runtime is installed
+        shell: pwsh
+        run: |
+          $runtime = "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application"
+          if (!(Test-Path "$runtime\*\msedgewebview2.exe")) {
+            Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile webview.exe
+            $sig = Get-AuthenticodeSignature .\webview.exe
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'Microsoft Corporation') { throw 'Signature verification failed' }
+            $p = Start-Process .\webview.exe -ArgumentList '/silent','/install' -Wait -PassThru
+            Write-Host "Installer exit $($p.ExitCode)"
+          }
+          Get-ChildItem "$runtime\*\msedgewebview2.exe" | Select-Object FullName
       - run: node .github/smoke.mjs
   publish:
     needs: smoke

@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn,execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -20,6 +20,7 @@ async function until(fn,label) {
     if(v) return v;
     await delay(500);
   }
+  console.log(execFileSync('powershell.exe',['-NoProfile','-Command','Get-Process DotaVisuAsist,msedgewebview2 -ErrorAction SilentlyContinue | Select-Object Id,MainWindowTitle,Responding; exit 0']).toString());
   throw Error('Timeout: '+label);
 }
 let seq=0;
