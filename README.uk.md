@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/%D0%9B%D1%96%D1%86%D0%B5%D0%BD%D0%B7%D1%96%D1%8F-All_Rights_Reserved-1E1F26?style=for-the-badge" alt="Ліцензія" />
   <img src="https://img.shields.io/badge/%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-Windows_%7C_Linux-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Платформа" />
   <img src="https://img.shields.io/badge/%D0%A1%D1%82%D0%B5%D0%BA-Rust_%7C_Tauri_2_%7C_Svelte_5-DEA584?style=for-the-badge&logo=rust&logoColor=111216" alt="Стек" />
+  <a href="https://discord.gg/PhByFpv6pc"><img src="https://img.shields.io/badge/Discord-%D0%A1%D0%BF%D1%96%D0%BB%D1%8C%D0%BD%D0%BE%D1%82%D0%B0-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
 </p>
 
 **[Завантажити](#download)** • **[Скріншоти](#showcase)** • **[Можливості](#features)** • **[Швидкий старт](#quick-start)** • **[Збірка](#build)** • **[Архітектура](#architecture)** • **[Спільнота](#community)**
@@ -204,6 +205,7 @@ python -I tools/update_matchups.py
 
 <div align="center">
 
+[![Discord](https://img.shields.io/badge/Discord-Multi_Visual-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/PhByFpv6pc)
 [![Профіль MultiVisual](https://img.shields.io/badge/MultiVisual-%D0%9F%D1%80%D0%BE%D1%84%D1%96%D0%BB%D1%8C_GitHub-181717?style=for-the-badge&logo=github)](https://github.com/MultiVisual)
 [![Архітектура](https://img.shields.io/badge/Docs-%D0%90%D1%80%D1%85%D1%96%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0-3B82F6?style=for-the-badge&logo=readthedocs&logoColor=white)](docs/ARCHITECTURE.md)
 [![Changelog](https://img.shields.io/badge/Changelog-%D0%86%D1%81%D1%82%D0%BE%D1%80%D1%96%D1%8F_%D0%B7%D0%BC%D1%96%D0%BD-FFB03A?style=for-the-badge&logo=readthedocs&logoColor=111216)](CHANGELOG.md)
