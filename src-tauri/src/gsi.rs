@@ -378,6 +378,16 @@ pub fn install_gsi() -> Result<String, DataError> {
     Ok(path.display().to_string())
 }
 
+/// Whether the connection file is already in the game's folder.
+#[tauri::command]
+pub fn gsi_installed() -> bool {
+    dota_cfg_dir().is_some_and(|dir| {
+        dir.join("gamestate_integration")
+            .join(CONFIG_NAME)
+            .is_file()
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -2,8 +2,10 @@ pub mod config;
 pub mod draft;
 pub mod ingame;
 pub mod insight;
+pub mod links;
 pub mod screen_scan;
 
+use std::sync::atomic::Ordering;
 use std::time::Duration;
 
 use serde::Serialize;
@@ -23,6 +25,9 @@ const PATCH_TTL: Duration = Duration::from_secs(3600);
 const COMPACT_SIZE: (f64, f64) = (480.0, 800.0);
 const COMPACT_MIN: (f64, f64) = (420.0, 480.0);
 pub const NORMAL_MIN: (f64, f64) = (900.0, 500.0);
+const NORMAL_SIZE: (f64, f64) = (1200.0, 800.0);
+/// The small window with the connect button that the program starts with.
+const LOADER_SIZE: (f64, f64) = (460.0, 424.0);
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Response<T> {
@@ -88,6 +93,9 @@ pub async fn get_patch(
 
 /// The minimum size of the window in its current layout.
 pub fn window_min(state: &AppState) -> (f64, f64) {
+    if state.loader.load(Ordering::Relaxed) {
+        return LOADER_SIZE;
+    }
     let normal = state.normal_size.lock().unwrap_or_else(|e| e.into_inner());
     if normal.is_some() {
         COMPACT_MIN
@@ -132,5 +140,26 @@ pub fn set_window_mode(
     window
         .set_always_on_top(always_on_top)
         .and_then(|()| resize(&window, &state, compact))
+        .map_err(|e| e.to_string())
+}
+
+/// Leaves the loader: the window becomes the program's own, resizable and in the middle.
+/// False while the overlay holds the window, so the page keeps the loader for later.
+#[tauri::command]
+pub fn open_program(window: WebviewWindow, state: State<'_, AppState>) -> Result<bool, String> {
+    if crate::overlay::is_on() {
+        return Ok(false);
+    }
+    if !state.loader.swap(false, Ordering::Relaxed) {
+        return Ok(true);
+    }
+    // A minimized window ignores a new size.
+    window
+        .unminimize()
+        .and_then(|()| window.set_resizable(true))
+        .and_then(|()| window.set_maximizable(true))
+        .and_then(|()| screen::apply(&window, NORMAL_SIZE, NORMAL_MIN))
+        .and_then(|()| window.center())
+        .map(|()| true)
         .map_err(|e| e.to_string())
 }

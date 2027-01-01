@@ -15,10 +15,10 @@
       {
         "label": "main",
         "title": "Dota VisuAsist",
-        "width": 1200,
-        "height": 800,
-        "minWidth": 900,
-        "minHeight": 500,
+        "width": 460,
+        "height": 424,
+        "resizable": false,
+        "maximizable": false,
         "center": true,
         "transparent": true,
         "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --disable-background-timer-throttling --disable-backgrounding-occluded-windows"

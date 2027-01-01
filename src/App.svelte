@@ -2,7 +2,7 @@
   import logo from "./assets/logo.png";
   import { onMount, untrack } from "svelte";
   import { listen } from "@tauri-apps/api/event";
-  import { errorKind, getHeroes, getPatch, setOverlay, setOverlayOptions, setReminders, setWindowMode } from "./lib/api";
+  import { errorKind, getHeroes, getPatch, openProgram, setOverlay, setOverlayOptions, setReminders, setWindowMode } from "./lib/api";
   import { newYear } from "./lib/holiday";
   import { fill, t } from "./lib/i18n.svelte";
   import { loadSettingsFile, saveSettings, settings } from "./lib/settings.svelte";
@@ -12,6 +12,7 @@
   import DraftBoard from "./ui/DraftBoard.svelte";
   import BuildDialog from "./ui/BuildDialog.svelte";
   import Garland from "./ui/Garland.svelte";
+  import Loader from "./ui/Loader.svelte";
   import ItemsPanel from "./ui/ItemsPanel.svelte";
   import MetaPanel from "./ui/MetaPanel.svelte";
   import ScanLoop from "./ui/ScanLoop.svelte";
@@ -28,6 +29,18 @@
     ["settings", "tabSettings"],
   ] as const;
   let tab = $state<(typeof TABS)[number][0]>("draft");
+
+  let loader = $state(true);
+
+  async function enter() {
+    const left = await openProgram().catch((e) => {
+      console.error(e);
+      return true;
+    });
+    if (!left) return;
+    loader = false;
+    applyWindowMode();
+  }
 
   let heroes = $state.raw<Loaded<HeroRow[]> | null>(null);
   let patch = $state.raw<Loaded<Patch> | null>(null);
@@ -80,7 +93,7 @@
   let windowMode = `${settings.compact}${settings.alwaysOnTop}`;
   $effect(() => {
     const mode = `${settings.compact}${settings.alwaysOnTop}`;
-    if (mode !== windowMode) untrack(applyWindowMode);
+    if (mode !== windowMode && !untrack(() => loader)) untrack(applyWindowMode);
     windowMode = mode;
   });
 
@@ -119,9 +132,7 @@
       if (overlay.on) build.hero = null;
     });
     const panels = listen("overlay-panel", () => nextPanel());
-    loadSettingsFile()
-      .catch((e) => console.error(e))
-      .finally(applyWindowMode);
+    loadSettingsFile().catch((e) => console.error(e));
     reload(false);
     loadUserData().catch((e) => (error = errorKind(e)));
     return () => {
@@ -139,6 +150,8 @@
 
 {#if overlay.on}
   <Overlay />
+{:else if loader}
+  <Loader open={enter} />
 {:else}
 {#if settings.winter}<Snowfall />{/if}
 <div class="app">

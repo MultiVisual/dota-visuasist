@@ -81,8 +81,8 @@
 ## 🚀 Quick Start & Overlay Controls
 
 1. Download **`DotaVisuAsist.exe`** from [Releases](https://github.com/MultiVisual/dota-visuasist/releases/latest) and run it.
-2. The app opens in Russian by default — to switch to English or Ukrainian, open the last tab (**Настройки**) and change **Язык интерфейса**.
-3. Click **Connect Dota 2** to install the local Game State Integration config.
+2. The app starts with a small window in Russian, with Discord and GitHub buttons. Press **Подключить Dota 2** (Connect Dota 2) to install the local Game State Integration config, then **Открыть программу** (Open the program).
+3. To switch to English or Ukrainian, open the last tab (**Настройки**) and change **Язык интерфейса**. The first connection opens our GitHub profile and Discord server once.
 4. In Steam, add **`-gamestateintegration`** to Dota 2's launch options and restart the game.
 5. Set Dota 2 video mode to **Borderless Window** (exclusive fullscreen blocks overlays).
 

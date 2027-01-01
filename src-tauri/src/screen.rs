@@ -55,22 +55,6 @@ pub fn apply(window: &WebviewWindow, size: (f64, f64), min: (f64, f64)) -> tauri
     ))
 }
 
-/// The configured 1200x800 window does not fit every screen.
-pub fn fit_at_startup(window: &WebviewWindow, min: (f64, f64)) -> tauri::Result<()> {
-    let Some(monitor) = window.current_monitor()? else {
-        return Ok(());
-    };
-    let area = monitor.work_area().size;
-    let logical = area.to_logical::<f64>(monitor.scale_factor());
-    let min = fit(min, (logical.width, logical.height));
-    window.set_min_size(Some(LogicalSize::new(min.0, min.1)))?;
-    let size = window.outer_size()?;
-    if size.width > area.width || size.height > area.height {
-        window.maximize()?;
-    }
-    Ok(())
-}
-
 #[cfg(test)]
 mod tests {
     use super::{clamp_axis, fit};

@@ -8,3 +8,4 @@ First release.
 - In-game reminders.
 - Config manager; all files in `%AppData%\MultiVisuals\DotaVisuAsist`.
 - Five widget styles and a winter look.
+- Start window with the connect button and links to Discord and GitHub.

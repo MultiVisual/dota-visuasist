@@ -106,3 +106,8 @@ export const configRead = (name: string) => invoke<string>("config_read", { name
 export const configRename = (from: string, to: string) => invoke<void>("config_rename", { from, to });
 export const configDelete = (name: string) => invoke<void>("config_delete", { name });
 export const configFolder = () => invoke<void>("config_folder");
+
+export const gsiInstalled = () => invoke<boolean>("gsi_installed");
+export const openProgram = () => invoke<boolean>("open_program");
+export const openLink = (link: "discord" | "github") => invoke<void>("open_link", { link });
+export const greet = () => invoke<void>("greet");

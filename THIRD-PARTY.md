@@ -7,3 +7,7 @@
 - Fonts bundled into the app: Inter and JetBrains Mono, SIL Open Font License 1.1. Copyright notices and the license
   text are in [`licenses/`](licenses).
 - Rust and npm dependencies keep their own licenses, see `Cargo.lock` and `package-lock.json`.
+
+## Brand marks
+
+The Discord and GitHub marks are from Simple Icons (CC0). The names and marks belong to their owners.

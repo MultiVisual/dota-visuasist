@@ -7,6 +7,7 @@ mod notify;
 mod overlay;
 mod screen;
 
+use std::sync::atomic::AtomicBool;
 use std::sync::Mutex;
 
 use tauri::{LogicalSize, Manager};
@@ -26,6 +27,7 @@ pub struct AppState {
     /// Hero portraits prepared for screen recognition.
     templates: tokio::sync::OnceCell<Vec<core::vision::Template>>,
     /// Size and maximized flag to restore when compact mode is turned off.
+    loader: AtomicBool,
     normal_size: Mutex<Option<(LogicalSize<f64>, bool)>>,
 }
 
@@ -69,11 +71,9 @@ pub fn run() {
                 cache: open_cache(&folder)?,
                 folder,
                 normal_size: Mutex::new(None),
+                loader: AtomicBool::new(true),
             };
             app.manage(state);
-            if let Some(window) = app.get_webview_window("main") {
-                screen::fit_at_startup(&window, commands::NORMAL_MIN)?;
-            }
             Ok(())
         })
         .register_asynchronous_uri_scheme_protocol("heroimg", |ctx, request, responder| {
@@ -95,6 +95,9 @@ pub fn run() {
             commands::get_heroes,
             commands::get_patch,
             commands::set_window_mode,
+            commands::open_program,
+            commands::links::open_link,
+            commands::links::greet,
             commands::draft::recommend,
             commands::draft::get_profile,
             commands::draft::set_pool,
@@ -110,6 +113,7 @@ pub fn run() {
             commands::screen_scan::save_capture,
             gsi::gsi_status,
             gsi::install_gsi,
+            gsi::gsi_installed,
             notify::set_reminders,
             notify::game_view,
             commands::ingame::item_progress,
