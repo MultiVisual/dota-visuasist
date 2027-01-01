@@ -12,6 +12,7 @@
 
 <p>
   <a href="https://github.com/MultiVisual/dota-visuasist/releases/latest"><img src="https://img.shields.io/github/v/release/MultiVisual/dota-visuasist?style=for-the-badge&color=FF387C&label=RELEASE" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Status-Alpha_(Known_Bugs)-F59E0B?style=for-the-badge" alt="Alpha Status" />
   <a href="https://github.com/MultiVisual/dota-visuasist/releases"><img src="https://img.shields.io/github/downloads/MultiVisual/dota-visuasist/total?style=for-the-badge&color=FFB03A&label=DOWNLOADS" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/License-All_Rights_Reserved-1E1F26?style=for-the-badge" alt="License" />
   <img src="https://img.shields.io/badge/Platform-Windows_%7C_Linux_(source)-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Platform" />
@@ -42,6 +43,9 @@
 | :--- | :--- | :--- | :--- |
 | **`DotaVisuAsist.exe`** + `SHA256SUMS.txt` | Windows 10 / 11 (x64) | ~19.1 MB | WebView2 runtime (built into Windows 11 & updated Windows 10) |
 | Build from source | Linux | — | See Linux dependencies in [Build from Source](#build) |
+
+> [!WARNING]
+> **Early Alpha — known bugs.** Dota VisuAsist is currently in active **Alpha** testing and some features may behave unexpectedly or break in live matches. Please report bugs in [GitHub Issues](https://github.com/MultiVisual/dota-visuasist/issues/new) or on [Discord](https://discord.gg/PhByFpv6pc).
 
 > [!NOTE]
 > **Zero memory reading, zero injection, zero input automation.** Dota VisuAsist strictly uses Valve's official **Game State Integration** (`127.0.0.1:3000`) and screen capture for draft picks. The only file written into the game folder is the GSI config — and only when you click **Connect Dota 2**.

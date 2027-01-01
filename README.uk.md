@@ -12,6 +12,7 @@
 
 <p>
   <a href="https://github.com/MultiVisual/dota-visuasist/releases/latest"><img src="https://img.shields.io/github/v/release/MultiVisual/dota-visuasist?style=for-the-badge&color=FF387C&label=%D0%A0%D0%95%D0%9B%D0%86%D0%97" alt="Останній реліз" /></a>
+  <img src="https://img.shields.io/badge/%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D0%90%D0%BB%D1%8C%D1%84%D0%B0_(%D1%94_%D0%B1%D0%B0%D0%B3%D0%B8)-F59E0B?style=for-the-badge" alt="Статус Альфа" />
   <a href="https://github.com/MultiVisual/dota-visuasist/releases"><img src="https://img.shields.io/github/downloads/MultiVisual/dota-visuasist/total?style=for-the-badge&color=FFB03A&label=%D0%97%D0%90%D0%92%D0%90%D0%9D%D0%A2%D0%90%D0%96%D0%95%D0%9D%D0%AC" alt="Завантаження" /></a>
   <img src="https://img.shields.io/badge/%D0%9B%D1%96%D1%86%D0%B5%D0%BD%D0%B7%D1%96%D1%8F-All_Rights_Reserved-1E1F26?style=for-the-badge" alt="Ліцензія" />
   <img src="https://img.shields.io/badge/%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-Windows_%7C_Linux-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Платформа" />
@@ -42,6 +43,9 @@
 | :--- | :--- | :--- | :--- |
 | **`DotaVisuAsist.exe`** + `SHA256SUMS.txt` | Windows 10 / 11 (x64) | ~19.1 MB | WebView2 (вбудовано у Windows 11 та оновлену Windows 10) |
 | Збірка з коду | Linux | — | Залежності наведено у розділі [Збірка з вихідного коду](#build) |
+
+> [!WARNING]
+> **Рання Альфа — є баги.** Dota VisuAsist зараз на стадії **Alpha** і може працювати нестабільно в реальних матчах. Про баги пишіть у [GitHub Issues](https://github.com/MultiVisual/dota-visuasist/issues/new) або в [Discord](https://discord.gg/PhByFpv6pc).
 
 > [!NOTE]
 > **Жодного читання пам’яті, інжекцій чи натискання клавіш за вас.** Dota VisuAsist використовує лише офіційний **Game State Integration** (`127.0.0.1:3000`) та захоплення екрану для драфту. Єдиний файл у папці гри — конфіг GSI, і лише після натискання **Connect Dota 2**.
